@@ -4,6 +4,7 @@
 import React from 'react';
 
 // External
+import * as THREE from 'three';
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
@@ -54,9 +55,13 @@ export function ProductViewer() {
   return (
     <div className="relative w-full h-full bg-[#f8f8f8]">
       <Canvas
-        shadows
+        shadows={{ type: THREE.PCFShadowMap }}
         camera={{ position: [0, 0, 4], fov: 45 }}
-        gl={{ preserveDrawingBuffer: true, antialias: true }}
+        gl={{ 
+          preserveDrawingBuffer: true, 
+          antialias: true,
+          shadowMapType: THREE.PCFShadowMap 
+        }}
         onDoubleClick={handleReset}
       >
         <React.Suspense fallback={<Loader />}>
