@@ -59,8 +59,7 @@ export function ProductViewer() {
         camera={{ position: [0, 0, 4], fov: 45 }}
         gl={{ 
           preserveDrawingBuffer: true, 
-          antialias: true,
-          shadowMapType: THREE.PCFShadowMap 
+          antialias: true
         }}
         onDoubleClick={handleReset}
       >
